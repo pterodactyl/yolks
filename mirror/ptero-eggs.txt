@@ -1,0 +1,96 @@
+# Images copied unchanged (same manifest digests) from ghcr.io/ptero-eggs/<source>
+# to ghcr.io/pterodactyl/<target> by .github/workflows/mirror.yml.
+#
+# Each line is "<source> <target>" as <package>:<tag>. The list is every ptero-eggs
+# image referenced by pterodactyl/game-eggs, application-eggs or generic-eggs, except:
+#   - installers:debian/alpine: rebuilt in pterodactyl/installers instead
+#   - yolks:java_*, yolks:alpine: eggs move to the existing pterodactyl tags
+#   - yolks:nodejs_12-20, yolks:python_3.7-3.11: names are taken by pterodactyl's
+#     Alpine images, so eggs pinned to them stay on ghcr.io/ptero-eggs for now
+#   - yolks:games_source, yolks:rust_1.31: never published by ptero-eggs
+# Tags that already exist under pterodactyl are renamed rather than overwritten:
+#   yolks:debian -> yolks:debian_bookworm, games:source -> games:source_bookworm
+#
+apps:uptimekuma apps:uptimekuma
+games:altv games:altv
+games:arma3 games:arma3
+games:dayz games:dayz
+games:minetest games:minetest
+games:mohaa games:mohaa
+games:mta games:mta
+games:samp games:samp
+games:source games:source_bookworm
+games:valheim games:valheim
+installers:ubuntu installers:ubuntu
+steamcmd:debian steamcmd:debian
+steamcmd:dotnet steamcmd:dotnet
+steamcmd:proton steamcmd:proton
+steamcmd:sniper steamcmd:sniper
+steamcmd:ubuntu steamcmd:ubuntu
+steamcmd:ubuntu2404 steamcmd:ubuntu2404
+steamcmd:ubuntu_24.04 steamcmd:ubuntu_24.04
+yolks:bot_bastion yolks:bot_bastion
+yolks:bot_parkertron yolks:bot_parkertron
+yolks:bot_red yolks:bot_red
+yolks:bot_sinusbot yolks:bot_sinusbot
+yolks:box64 yolks:box64
+yolks:bun_canary yolks:bun_canary
+yolks:bun_latest yolks:bun_latest
+yolks:dart_2.17 yolks:dart_2.17
+yolks:dart_2.18 yolks:dart_2.18
+yolks:dart_2.19 yolks:dart_2.19
+yolks:dart_3.3 yolks:dart_3.3
+yolks:dart_stable yolks:dart_stable
+yolks:debian yolks:debian_bookworm
+yolks:dotnet_10 yolks:dotnet_10
+yolks:dotnet_2.1 yolks:dotnet_2.1
+yolks:dotnet_3.1 yolks:dotnet_3.1
+yolks:dotnet_5 yolks:dotnet_5
+yolks:dotnet_6 yolks:dotnet_6
+yolks:dotnet_7 yolks:dotnet_7
+yolks:dotnet_8 yolks:dotnet_8
+yolks:dotnet_9 yolks:dotnet_9
+yolks:elixir_1.12 yolks:elixir_1.12
+yolks:elixir_1.13 yolks:elixir_1.13
+yolks:elixir_1.14 yolks:elixir_1.14
+yolks:elixir_1.15 yolks:elixir_1.15
+yolks:elixir_latest yolks:elixir_latest
+yolks:erlang_22 yolks:erlang_22
+yolks:erlang_23 yolks:erlang_23
+yolks:erlang_24 yolks:erlang_24
+yolks:erlang_25 yolks:erlang_25
+yolks:erlang_26 yolks:erlang_26
+yolks:mariadb_10.11 yolks:mariadb_10.11
+yolks:mariadb_10.6 yolks:mariadb_10.6
+yolks:mariadb_11.4 yolks:mariadb_11.4
+yolks:mariadb_11.6 yolks:mariadb_11.6
+yolks:mariadb_11.8 yolks:mariadb_11.8
+yolks:mongodb_7 yolks:mongodb_7
+yolks:mongodb_8 yolks:mongodb_8
+yolks:mono_latest yolks:mono_latest
+yolks:nodejs_19 yolks:nodejs_19
+yolks:nodejs_21 yolks:nodejs_21
+yolks:nodejs_22 yolks:nodejs_22
+yolks:nodejs_23 yolks:nodejs_23
+yolks:nodejs_24 yolks:nodejs_24
+yolks:nodejs_25 yolks:nodejs_25
+yolks:postgres_13 yolks:postgres_13
+yolks:postgres_14 yolks:postgres_14
+yolks:postgres_15 yolks:postgres_15
+yolks:postgres_16 yolks:postgres_16
+yolks:postgres_17 yolks:postgres_17
+yolks:python_2.7 yolks:python_2.7
+yolks:python_3.12 yolks:python_3.12
+yolks:python_3.13 yolks:python_3.13
+yolks:redis_5 yolks:redis_5
+yolks:redis_6 yolks:redis_6
+yolks:redis_7 yolks:redis_7
+yolks:rust_1.56 yolks:rust_1.56
+yolks:rust_1.60 yolks:rust_1.60
+yolks:rust_latest yolks:rust_latest
+yolks:ubuntu yolks:ubuntu
+yolks:ubuntu_24.04 yolks:ubuntu_24.04
+yolks:wine_devel yolks:wine_devel
+yolks:wine_latest yolks:wine_latest
+yolks:wine_staging yolks:wine_staging
+yolks:debian_trixie yolks:debian_trixie

@@ -1,0 +1,71 @@
+name: mirror ptero-eggs images
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report what would be copied"
+        type: boolean
+        default: true
+permissions:
+  contents: read
+  packages: write
+jobs:
+  mirror:
+    name: "copy ghcr.io/ptero-eggs -> ghcr.io/pterodactyl"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: imjasonh/setup-crane@feee3b6bb0d4c68370f256a4502498c9227e5c6b # v0.7
+      - name: Log in to ghcr.io
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | crane auth login ghcr.io -u "${{ github.actor }}" --password-stdin
+      - name: Mirror
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -u
+          failed=0
+          {
+            echo "| source | target | result |"
+            echo "|---|---|---|"
+          } >> "$GITHUB_STEP_SUMMARY"
+          report() { echo "| \`$1\` | \`$2\` | $3 |" >> "$GITHUB_STEP_SUMMARY"; echo "$1 -> $2: $3"; }
+          while read -r src dst; do
+            case "$src" in ''|'#'*) continue ;; esac
+            from="ghcr.io/ptero-eggs/$src"
+            to="ghcr.io/pterodactyl/$dst"
+            if ! want=$(crane digest "$from"); then
+              report "$src" "$dst" "FAILED: source not found"; failed=1; continue
+            fi
+            if have=$(crane digest "$to" 2>/dev/null); then
+              if [ "$have" = "$want" ]; then
+                report "$src" "$dst" "already mirrored"
+              else
+                # Never overwrite a tag that already exists under pterodactyl.
+                report "$src" "$dst" "FAILED: target exists with a different digest ($have), not overwritten"; failed=1
+              fi
+              continue
+            fi
+            if [ "$DRY_RUN" = "true" ]; then
+              report "$src" "$dst" "would copy $want"; continue
+            fi
+            if crane copy "$from" "$to" && [ "$(crane digest "$to")" = "$want" ]; then
+              report "$src" "$dst" "copied $want"
+            else
+              report "$src" "$dst" "FAILED: copy or digest check"; failed=1
+            fi
+          done < mirror/ptero-eggs.txt
+          exit "$failed"
+      - name: Check anonymous pulls
+        if: ${{ !inputs.dry_run }}
+        run: |
+          # Eggs are pulled by Wings without credentials, so every target must be public.
+          # New packages (e.g. steamcmd, apps) start private and must be made public in
+          # the organisation's package settings; this step only warns.
+          grep -vE '^(#|$)' mirror/ptero-eggs.txt | while read -r _ dst; do
+            pkg="${dst%%:*}"; tag="${dst#*:}"
+            token=$(curl -fsS "https://ghcr.io/token?scope=repository:pterodactyl/$pkg:pull" | jq -r .token) || token=""
+            code=$(curl -s -o /dev/null -w '%{http_code}' -I -H "Authorization: Bearer $token" \
+              -H 'Accept: application/vnd.oci.image.index.v1+json,application/vnd.docker.distribution.manifest.list.v2+json,application/vnd.oci.image.manifest.v1+json,application/vnd.docker.distribution.manifest.v2+json' \
+              "https://ghcr.io/v2/pterodactyl/$pkg/manifests/$tag")
+            [ "$code" = 200 ] || echo "::warning::ghcr.io/pterodactyl/$dst is not publicly pullable (HTTP $code)"
+          done
