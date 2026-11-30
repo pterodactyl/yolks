@@ -7,7 +7,8 @@ on:
     branches:
       - master
     paths:
-      - installers/**
+      - installers/alpine/**
+      - installers/debian/**
 
 # Two separate jobs, first for multiarch (amd64, arm64), second for amd64 only
 
