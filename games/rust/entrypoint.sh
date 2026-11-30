@@ -7,7 +7,24 @@ export INTERNAL_IP=`ip route get 1 | awk '{print $(NF-2);exit}'`
 
 ## if auto_update is not set or to 1 update
 if [ -z ${AUTO_UPDATE} ] || [ "${AUTO_UPDATE}" == "1" ]; then
-	./steamcmd/steamcmd.sh +force_install_dir /home/container +login anonymous +app_update 258550 +quit
+	# Let SteamCMD update itself first: the first app_update after a SteamCMD
+	# self-update often fails with state 0x486 and leaves the old build in place.
+	./steamcmd/steamcmd.sh +quit
+
+	STEAMCMD_LOG=$(mktemp)
+	for attempt in 1 2 3; do
+		./steamcmd/steamcmd.sh +force_install_dir /home/container +login anonymous +app_update 258550 +quit | tee "${STEAMCMD_LOG}"
+		if grep -q "Success! App '258550'" "${STEAMCMD_LOG}"; then
+			break
+		fi
+		if [ "${attempt}" -lt 3 ]; then
+			echo -e "SteamCMD did not report a successful update, retrying (${attempt}/3)..."
+			sleep 5
+		else
+			echo -e "SteamCMD did not report a successful update after 3 attempts. Starting the server with the installed build."
+		fi
+	done
+	rm -f "${STEAMCMD_LOG}"
 else
     echo -e "Not updating game server as auto update was set to 0. Starting Server"
 fi
