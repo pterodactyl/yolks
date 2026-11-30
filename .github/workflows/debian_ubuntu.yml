@@ -1,4 +1,4 @@
-name: build debian_trixie
+name: build debian/ubuntu
 on:
   workflow_dispatch:
   schedule:
@@ -7,11 +7,24 @@ on:
     branches:
       - master
     paths:
+      - oses/debian_bookworm/**
       - oses/debian_trixie/**
+      - oses/ubuntu_24.04/**
 jobs:
   push:
-    name: "yolks:debian_trixie"
+    name: "yolks:${{ matrix.oses }}"
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        oses:
+          - debian_bookworm
+          - debian_trixie
+          - ubuntu_24.04
+        include:
+          - oses: ubuntu_24.04
+            alias_tags: |
+              ghcr.io/pterodactyl/yolks:ubuntu
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
@@ -27,9 +40,10 @@ jobs:
           password: ${{ secrets.GITHUB_TOKEN }}
       - uses: docker/build-push-action@v5
         with:
-          context: ./oses/debian_trixie
-          file: ./oses/debian_trixie/Dockerfile
+          context: ./oses/${{ matrix.oses }}
+          file: ./oses/${{ matrix.oses }}/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/pterodactyl/yolks:debian_trixie
+            ghcr.io/pterodactyl/yolks:${{ matrix.oses }}
+            ${{ matrix.alias_tags }}
