@@ -16,6 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         tag:
+          - '2.17'
+          - '2.18'
+          - '2.19'
           - '3.3'
           - stable
     steps:

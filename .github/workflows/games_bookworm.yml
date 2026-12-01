@@ -1,4 +1,4 @@
-name: build games (altv, dayz, minetest, mohaa, mta, samp, source_bookworm, valheim)
+name: build games (community)
 on:
   workflow_dispatch:
   schedule:
@@ -8,6 +8,7 @@ on:
       - master
     paths:
       - games/altv/**
+      - games/arma3/**
       - games/dayz/**
       - games/minetest/**
       - games/mohaa/**
@@ -24,6 +25,7 @@ jobs:
       matrix:
         game:
           - altv
+          - arma3
           - dayz
           - mohaa
           - samp

@@ -10,15 +10,36 @@ on:
       - nodejs_debian/**
 jobs:
   push:
-    name: "yolks:nodejs_${{ matrix.tag }}"
+    name: "yolks:${{ matrix.tag }}"
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        tag:
-          - 21
-          - 22
-          - 24
+        include:
+          - dir: '12'
+            tag: nodejs_12_debian
+          - dir: '14'
+            tag: nodejs_14_debian
+          - dir: '16'
+            tag: nodejs_16_debian
+          - dir: '17'
+            tag: nodejs_17_debian
+          - dir: '18'
+            tag: nodejs_18_debian
+          - dir: '19'
+            tag: nodejs_19
+          - dir: '20'
+            tag: nodejs_20_debian
+          - dir: '21'
+            tag: nodejs_21
+          - dir: '22'
+            tag: nodejs_22
+          - dir: '23'
+            tag: nodejs_23
+          - dir: '24'
+            tag: nodejs_24
+          - dir: '25'
+            tag: nodejs_25
     steps:
       - uses: actions/checkout@v4
       # Setup QEMU for ARM64 Build
@@ -34,8 +55,8 @@ jobs:
       - uses: docker/build-push-action@v5
         with:
           context: ./nodejs_debian
-          file: ./nodejs_debian/${{ matrix.tag }}/Dockerfile
+          file: ./nodejs_debian/${{ matrix.dir }}/Dockerfile
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ghcr.io/pterodactyl/yolks:nodejs_${{ matrix.tag }}
+            ghcr.io/pterodactyl/yolks:${{ matrix.tag }}

@@ -16,7 +16,10 @@ jobs:
       fail-fast: false
       matrix:
         tag:
+          - '1.12'
+          - '1.13'
           - '1.14'
+          - '1.15'
           - latest
     steps:
       - uses: actions/checkout@v4
