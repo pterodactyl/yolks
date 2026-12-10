@@ -1,0 +1,49 @@
+name: build debian/ubuntu
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 0 * * 1"
+  push:
+    branches:
+      - master
+    paths:
+      - oses/debian_bookworm/**
+      - oses/debian_trixie/**
+      - oses/ubuntu_24.04/**
+jobs:
+  push:
+    name: "yolks:${{ matrix.oses }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        oses:
+          - debian_bookworm
+          - debian_trixie
+          - ubuntu_24.04
+        include:
+          - oses: ubuntu_24.04
+            alias_tags: |
+              ghcr.io/pterodactyl/yolks:ubuntu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+        with:
+            image: tonistiigi/binfmt:qemu-v7.0.0-28
+      - uses: docker/setup-buildx-action@v3
+        with:
+          buildkitd-flags: --debug
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v5
+        with:
+          context: ./oses/${{ matrix.oses }}
+          file: ./oses/${{ matrix.oses }}/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/pterodactyl/yolks:${{ matrix.oses }}
+            ${{ matrix.alias_tags }}

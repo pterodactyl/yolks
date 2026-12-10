@@ -1,0 +1,54 @@
+name: build python_debian
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+  push:
+    branches:
+      - master
+    paths:
+      - python_debian/**
+jobs:
+  push:
+    name: "yolks:${{ matrix.tag }}"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - dir: '2.7'
+            tag: python_2.7
+          - dir: '3.7'
+            tag: python_3.7_debian
+          - dir: '3.8'
+            tag: python_3.8_debian
+          - dir: '3.9'
+            tag: python_3.9_debian
+          - dir: '3.10'
+            tag: python_3.10_debian
+          - dir: '3.11'
+            tag: python_3.11_debian
+          - dir: '3.12'
+            tag: python_3.12
+          - dir: '3.13'
+            tag: python_3.13
+    steps:
+      - uses: actions/checkout@v4
+      # Setup QEMU for ARM64 Build
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+        with:
+          buildkitd-flags: --debug
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v5
+        with:
+          context: ./python_debian
+          file: ./python_debian/${{ matrix.dir }}/Dockerfile
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/pterodactyl/yolks:${{ matrix.tag }}
