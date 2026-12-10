@@ -107,6 +107,8 @@ is tagged correctly.
     * `ghcr.io/pterodactyl/yolks:java_24`
   * [`java25`](/java/25)
     * `ghcr.io/pterodactyl/yolks:java_25`
+  * [`java27`](/java/27)
+    * `ghcr.io/pterodactyl/yolks:java_27`
 
 * [`nodejs`](/nodejs)
   * [`node12`](/nodejs/12)

@@ -33,6 +33,7 @@ jobs:
           - 23
           - 24
           - 25
+          - 27
     steps:
       - uses: actions/checkout@v4
       - uses: docker/setup-qemu-action@v3
