@@ -31,8 +31,8 @@ RUN         apt update && apt install -y --no-install-recommends \
                 locales icu-devtools tzdata \
                 # database compat
                 sqlite3 libsqlite3-dev libmariadb-dev-compat \
-                # aditional libraries
-                libduktape207 liblua5.3-0 libz3-dev rapidjson-dev libevent-dev libzip5 libprotobuf32t64 libatomic1 libunwind8
+                # additional libraries
+                libduktape207 liblua5.3-0 libz3-dev rapidjson-dev libevent-dev libzip5 libprotobuf32t64 libatomic1 libunwind8 libfontconfig-dev libfreetype-dev libpng16-16t64
 
 # Temp fix for libicu66.1 for RAGE-MP and libssl1.1 for fivem and many more
 RUN         if [ "$(uname -m)" = "x86_64" ]; then \
