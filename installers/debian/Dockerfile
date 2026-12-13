@@ -20,9 +20,9 @@
 # SOFTWARE.
 #
 
-FROM        --platform=$TARGETOS/$TARGETARCH debian:bookworm-slim
+FROM        --platform=$TARGETOS/$TARGETARCH debian:trixie-slim
 
-LABEL       author="Matthew Penner" maintainer="matthew@pterodactyl.io"
+LABEL       author="Matthew Penner" maintainer="parker@pelican.dev"
 
 LABEL       org.opencontainers.image.source="https://github.com/pelican-eggs/yolks"
 LABEL       org.opencontainers.image.licenses=MIT
@@ -36,5 +36,5 @@ RUN      apt update && apt upgrade -y \
 RUN         if [ "$(uname -m)" = "x86_64" ]; then \
                 dpkg --add-architecture i386 && \
                 apt update && \
-                apt -y install lib32gcc-s1 libsdl2-2.0-0:i386; \
+                apt -y install lib32gcc-s1 libsdl3-0:i386; \
             fi
